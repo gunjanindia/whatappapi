@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-Month Habit Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.2rem;
+    }
+    .container {
+      padding: 1rem;
+    }
+    .habit {
+      background: white;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+    }
+    .habit input {
+      margin-right: 1rem;
+      transform: scale(1.5);
+    }
+    .habit label {
+      flex: 1;
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .reset-btn {
+      display: block;
+      margin: 1rem auto;
+      padding: 0.7rem 1.5rem;
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>📅 Daily Habit Tracker</header>
+  <div class="container">
+    <div class="habit"><input type="checkbox" id="sleep"><label for="sleep">Sleep by 11:00 pm, wake at 7:00 am</label></div>
+    <div class="habit"><input type="checkbox" id="water"><label for="water">Drink 2–3 liters water</label></div>
+    <div class="habit"><input type="checkbox" id="protein"><label for="protein">Eat protein in each meal</label></div>
+    <div class="habit"><input type="checkbox" id="walk"><label for="walk">20–30 min walk/exercise</label></div>
+    <div class="habit"><input type="checkbox" id="stretch"><label for="stretch">5 min stretch (morning/night)</label></div>
+    <div class="habit"><input type="checkbox" id="screen"><label for="screen">Entertainment ≤ 1 hr</label></div>
+    <div class="habit"><input type="checkbox" id="journal"><label for="journal">Gratitude journal (2–3 lines)</label></div>
+  </div>
+  <button class="reset-btn" onclick="resetHabits()">🔄 Reset for Next Day</button>
+  <footer>✅ Stay consistent for 30 days</footer>
+
+  <script>
+    // Save habit state in localStorage
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      cb.checked = localStorage.getItem(cb.id) === 'true';
+      cb.addEventListener('change', () => {
+        localStorage.setItem(cb.id, cb.checked);
+      });
+    });
+
+    function resetHabits() {
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+        localStorage.setItem(cb.id, false);
+      });
+    }
+  </script>
+</body>
+</html>
